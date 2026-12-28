@@ -1,4 +1,4 @@
-const CACHE_NAME = 'beedo-score-pwa-v1';
+const CACHE_NAME = 'beedo-score-pwa-v2';
 
 const CORE_ASSETS = [
   './',

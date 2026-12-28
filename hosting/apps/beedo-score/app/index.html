@@ -66,6 +66,71 @@
       font-size: 13px;
       color: #9BB5AA;
     }
+    #beedo-install-banner {
+      position: fixed;
+      top: max(10px, env(safe-area-inset-top));
+      left: 12px;
+      right: 12px;
+      max-width: 460px;
+      margin: 0 auto;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(20, 38, 32, 0.96);
+      border: 1px solid rgba(212, 175, 55, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 9998;
+      direction: rtl;
+      text-align: right;
+    }
+    #beedo-install-banner.visible {
+      display: flex;
+    }
+    #beedo-install-banner img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+    #beedo-install-banner .banner-text {
+      flex: 1;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #E7F0EC;
+    }
+    #beedo-install-banner .banner-text strong {
+      color: #E7C75A;
+    }
+    #beedo-install-btn {
+      display: none;
+      background: #D4AF37;
+      color: #0C1814;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      flex-shrink: 0;
+      font-family: inherit;
+    }
+    #beedo-install-btn.visible {
+      display: inline-block;
+    }
+    #beedo-install-close {
+      background: transparent;
+      border: none;
+      color: #9BB5AA;
+      font-size: 18px;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
   </style>
 </head>
 <body>
@@ -74,19 +139,109 @@
     <div class="title">Beedo Score</div>
     <div class="sub">جارٍ تشغيل بيدو سكور...</div>
   </div>
+  <div id="beedo-install-banner" role="region" aria-label="تثبيت التطبيق">
+    <img src="icons/apple-touch-icon-180.png" alt="">
+    <div class="banner-text" id="beedo-install-msg"></div>
+    <button type="button" id="beedo-install-btn">تثبيت</button>
+    <button type="button" id="beedo-install-close" aria-label="إغلاق">×</button>
+  </div>
   <script>
-    window.addEventListener('flutter-first-frame', function () {
-      var splash = document.getElementById('beedo-splash');
-      if (splash) {
-        splash.classList.add('hidden');
-        setTimeout(function () { splash.remove(); }, 300);
+    (function () {
+      var DISMISS_KEY = 'beedo_pwa_banner_dismissed';
+      var deferredPrompt = null;
+      var firstFrameRendered = false;
+
+      var isStandalone =
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone === true;
+
+      var ua = window.navigator.userAgent || '';
+      var isIOS =
+        /iPad|iPhone|iPod/.test(ua) ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+      var isSafariIOS = isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua);
+
+      var banner = document.getElementById('beedo-install-banner');
+      var msgEl = document.getElementById('beedo-install-msg');
+      var installBtn = document.getElementById('beedo-install-btn');
+      var closeBtn = document.getElementById('beedo-install-close');
+
+      function isDismissed() {
+        try { return localStorage.getItem(DISMISS_KEY) === '1'; } catch (_) { return false; }
       }
-    });
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('sw.js').catch(function () {});
+
+      function hideBanner(persist) {
+        if (banner) banner.classList.remove('visible');
+        if (persist) {
+          try { localStorage.setItem(DISMISS_KEY, '1'); } catch (_) {}
+        }
+      }
+
+      function showInstallPromptUI() {
+        if (isStandalone || isDismissed() || !banner || !msgEl) return;
+
+        if (deferredPrompt) {
+          msgEl.innerHTML = '<strong>ثبّت بيدو سكور كتطبيق ويب</strong> للعمل أوفلاين بشاشة كاملة';
+          installBtn.classList.add('visible');
+          banner.classList.add('visible');
+          return;
+        }
+
+        if (isIOS) {
+          installBtn.classList.remove('visible');
+          msgEl.innerHTML = isSafariIOS
+            ? '<strong>لتثبيت بيدو سكور على الآيفون:</strong> اضغط زر المشاركة (⬆️) ← <strong>إضافة إلى الشاشة الرئيسية</strong>'
+            : '<strong>لتثبيت التطبيق على الآيفون:</strong> افتح الرابط في <strong>Safari</strong> ← مشاركة (⬆️) ← <strong>إضافة إلى الشاشة الرئيسية</strong>';
+          banner.classList.add('visible');
+        }
+      }
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', function () { hideBanner(true); });
+      }
+
+      if (installBtn) {
+        installBtn.addEventListener('click', function () {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function () {
+            deferredPrompt = null;
+            hideBanner(false);
+          }).catch(function () {
+            hideBanner(false);
+          });
+        });
+      }
+
+      window.addEventListener('beforeinstallprompt', function (e) {
+        e.preventDefault();
+        deferredPrompt = e;
+        if (firstFrameRendered) {
+          showInstallPromptUI();
+        }
       });
-    }
+
+      window.addEventListener('appinstalled', function () {
+        deferredPrompt = null;
+        hideBanner(true);
+      });
+
+      window.addEventListener('flutter-first-frame', function () {
+        firstFrameRendered = true;
+        var splash = document.getElementById('beedo-splash');
+        if (splash) {
+          splash.classList.add('hidden');
+          setTimeout(function () { splash.remove(); }, 300);
+        }
+        setTimeout(showInstallPromptUI, 700);
+      });
+
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('sw.js').catch(function () {});
+        });
+      }
+    })();
   </script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
