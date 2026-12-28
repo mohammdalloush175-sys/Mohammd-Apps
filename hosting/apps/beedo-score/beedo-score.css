@@ -34,6 +34,37 @@
 .download-actions .button.primary:hover {
   background: var(--gold-bright);
 }
+.download-actions .button.ios-btn {
+  background: #142620;
+  color: #f3f7f5;
+  border: 1px solid #d4af3799;
+  font-weight: 800;
+}
+.download-actions .button.ios-btn:hover {
+  background: #1c352d;
+  border-color: var(--gold-bright);
+  color: var(--gold-bright);
+}
+.ios-install-note {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #223d34;
+  background: #0c181480;
+  color: #cfe0d8;
+  font-size: .85rem;
+  line-height: 1.65;
+}
+.ios-install-note summary {
+  cursor: pointer;
+  color: var(--gold-bright);
+  font-weight: 700;
+  list-style-position: inside;
+}
+.ios-install-note p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
 .platform-note, figcaption, .game-footer { color: var(--muted); font-size: .875rem; }
 .release-summary {
   margin-top: 10px;
