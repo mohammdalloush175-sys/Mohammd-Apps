@@ -1,0 +1,48 @@
+name: Portfolio Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: portfolio-hosting
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: bash scripts/check-hosting.sh
+  preview:
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.repository_id == '1515624710' && vars.GCP_WORKLOAD_IDENTITY_PROVIDER != '' && vars.GCP_SERVICE_ACCOUNT != ''
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: npm install --prefix "$RUNNER_TEMP/cli" firebase-tools@16.0.1 && echo "$RUNNER_TEMP/cli/node_modules/.bin" >> "$GITHUB_PATH"
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77
+        with:
+          workload_identity_provider: ${{ vars.GCP_WORKLOAD_IDENTITY_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+          project_id: kanasta-7ecdf
+      - name: Deploy and verify preview
+        run: |
+          firebase hosting:channel:deploy portal-ci --only portfolio --project kanasta-7ecdf --expires 7d --no-authorized-domains --non-interactive --json > "$RUNNER_TEMP/preview.json"
+          url=$(jq -er '.result.portfolio.url // .result["mohammd-apps"].url' "$RUNNER_TEMP/preview.json")
+          [[ "$url" =~ ^https://mohammd-apps--portal-ci-[a-z0-9-]+\.web\.app$ ]]
+          bash scripts/check-hosting.sh "$url"
+          echo "Preview: $url/apps/" >> "$GITHUB_STEP_SUMMARY"
+      - name: Publish verified preview
+        if: github.event_name == 'push' && vars.FIREBASE_LIVE_ENABLED == 'true'
+        run: |
+          test "$(git ls-remote https://github.com/$GITHUB_REPOSITORY.git refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+          firebase hosting:clone mohammd-apps:portal-ci mohammd-apps:live --project kanasta-7ecdf --non-interactive
+          bash scripts/check-hosting.sh https://mohammd-apps.web.app

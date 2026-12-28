@@ -15,7 +15,11 @@
 
 ## المعاينة والنشر
 
-استخدم Firebase CLI بحساب مخوّل. تأكد أن الهدف `portfolio` يشير إلى `mohammd-apps` فقط. لا توجد آلية نشر تلقائي عند رفع الكود.
+استخدم Firebase CLI بحساب مخوّل. تأكد أن الهدف `portfolio` يشير إلى `mohammd-apps` فقط. يشغّل GitHub Actions الفحص عند الدفع إلى `main`. لتفعيل المعاينة اضبط متغيّري المستودع `GCP_WORKLOAD_IDENTITY_PROVIDER` و`GCP_SERVICE_ACCOUNT` بعد تقييد هوية Google بالمستودع رقم `1515624710` والفرع `refs/heads/main` وملف العمل `.github/workflows/hosting.yml`. لا تستخدم مفاتيح JSON.
+
+التشغيل اليدوي يختبر المعاينة فقط. بعد مراجعة المعاينة، يتيح ضبط `FIREBASE_LIVE_ENABLED=true` النشر عند الدفع التالي إذا نجحت الاختبارات. احذف المتغير لإيقاف النشر الحي. قناة `portal-ci` مخصصة للأتمتة حصراً.
+
+للمعاينة اليدوية من الطرفية
 
 ```sh
 firebase hosting:channel:deploy portal-check --only portfolio --project kanasta-7ecdf --expires 7d
