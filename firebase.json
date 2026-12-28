@@ -1,0 +1,53 @@
+{
+  "hosting": {
+    "public": "hosting",
+    "ignore": [
+      "firebase.json",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/download",
+        "destination": "/download.html"
+      },
+      {
+        "source": "/friend/**",
+        "destination": "/index.html"
+      }
+    ],
+    "cleanUrls": true,
+    "headers": [
+      {
+        "source": "/update.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store, max-age=0"
+          }
+        ]
+      },
+      {
+        "source": "/apps/masarifi-pro/update.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store, max-age=0"
+          }
+        ]
+      }
+    ],
+    "target": "portfolio",
+    "redirects": [
+      {
+        "source": "/",
+        "destination": "/apps/",
+        "type": 302
+      },
+      {
+        "source": "/favicon.ico",
+        "destination": "/apps/kanasta-card-icon-v2.webp",
+        "type": 302
+      }
+    ]
+  }
+}

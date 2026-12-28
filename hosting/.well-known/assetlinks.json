@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.mohammdalloush.kansta",
+      "sha256_cert_fingerprints": [
+        "F8:8D:52:35:E2:B2:89:3C:FF:63:7B:61:51:12:29:D5:87:73:85:7A:DE:04:32:57:BA:F0:54:4E:CA:89:54:6C",
+        "91:C1:75:BA:27:8E:E8:29:7E:9B:5D:7B:0A:DB:8A:A3:04:1F:0B:56:12:F4:89:4D:B2:ED:BF:2D:D7:E7:52:8F"
+      ]
+    }
+  }
+]

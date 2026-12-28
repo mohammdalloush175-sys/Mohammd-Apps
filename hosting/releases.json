@@ -1,0 +1,63 @@
+{
+  "latest": 25,
+  "releases": [
+    {
+      "versionCode": 25,
+      "versionName": "1.9.0",
+      "publishedAt": "2026-08-16T23:45:35Z",
+      "downloadUrl": "https://github.com/mohammdalloush175-sys/kanasta-releases/releases/download/v1.9.0/Kanasta.apk",
+      "downloadPageUrl": "/download",
+      "releaseNotes": "- واجهة رئيسية مطورة وأكثر تنظيماً.\n- تحسين ساحة اللعب وتوفير مساحة أكبر للطاولة.\n- تصميم كلاسيكي محسن مع هوية خضراء وذهبية.\n- تحسين وضوح أزرار اللعب وحالات التفعيل والتعطيل.\n- تعطيل سحب الأرض عند وجود أوراق محددة.\n- اعتماد إطار ذهبي/أصفر للأوراق المحددة.\n- تحسين عرض اللاعبين والأبواب واليد.\n- تحسين عرض الإحصائيات وتسجيل نتائج المباريات الأونلاين.\n- إصلاحات وتحسينات عامة في الاستقرار وتجربة الاستخدام.",
+      "apkSha256": "970de2c4d057f168f227ec204a9f1871b48fa97a2c2893e0ceb194bf664e8393",
+      "apkSizeBytes": 38356109
+    },
+    {
+      "versionCode": 24,
+      "versionName": "1.8.5",
+      "publishedAt": "2026-08-14T18:59:13Z",
+      "downloadUrl": "https://github.com/mohammdalloush175-sys/kanasta-releases/releases/download/v1.8.5/Kanasta.apk",
+      "downloadPageUrl": "/download",
+      "releaseNotes": "إصلاحات وتحسينات في اللعب الأونلاين وتسجيل الدخول واستقرار تجربة اللعب.",
+      "apkSha256": "dce9cef25c7d05c89f7ac2c5a61b79171d47e504de566641e2294c24104ea6f8",
+      "apkSizeBytes": 38306957
+    },
+    {
+      "versionCode": 23,
+      "versionName": "1.8.4",
+      "publishedAt": "2026-08-05",
+      "downloadUrl": "https://github.com/mohammdalloush175-sys/kanasta-releases/releases/download/v1.8.4/Kanasta.apk",
+      "downloadPageUrl": "/download",
+      "releaseNotes": "إصلاح عدم تحديد أوراق اليد في الغرف الأونلاين للمضيف والضيف بعد السحب، وتحسين مزامنة حالة اللعبة وثبات اختيار الأوراق.",
+      "apkSha256": "35a5c42da93f361cdfa4e9bf8ae86e3ab06bed60c699de57111f645dbf66f4fb",
+      "apkSizeBytes": 38306957
+    },
+    {
+      "versionCode": 22,
+      "versionName": "1.8.3",
+      "publishedAt": "2026-08-04",
+      "downloadUrl": "https://github.com/mohammdalloush175-sys/kanasta-releases/releases/download/v1.8.3/Kanasta.apk",
+      "downloadPageUrl": "/download",
+      "releaseNotes": "إصدار 1.8.3: إصلاح تحكم ضيوف الغرفة بأوراق اليد، بما يشمل تحديد الأوراق والسحب والإفلات، وإضافة البحث داخل قائمة دعوة الأصدقاء، وتحسين الإشعارات وتسجيل الدخول إلى الحسابات الموجودة.",
+      "apkSha256": "86a29dcc68662715038a73d38631fe6b6ee338b9731d99f923984050c0af7084",
+      "apkSizeBytes": 38306957
+    },
+    {
+      "versionCode": 18,
+      "versionName": "1.7.11",
+      "publishedAt": "2026-07-26",
+      "downloadUrl": "https://github.com/mohammdalloush175-sys/kanasta-releases/releases/download/v1.7.11/Kanasta.apk",
+      "downloadPageUrl": "/download",
+      "releaseNotes": "إصلاح انتهاء الجولة عند نفاد رزمة السحب بحيث يكمل اللاعب دوره ويرمي قبل انتهاء الجولة، والسماح بأخذ الأرض بعد تحقيق حد الفتح من أوراق اليد، وتحسين عرض اليد الكبيرة على صفين.",
+      "apkSha256": "4040df9b81de7e11ed540a1cd0c952326bf26c00c5227cdf4b3453a4606e7bc6",
+      "apkSizeBytes": 38134189
+    },
+    {
+      "versionCode": 13,
+      "versionName": "1.7.6",
+      "publishedAt": "2026-07-25",
+      "downloadUrl": "https://github.com/mohammdalloush175-sys/kanasta-releases/releases/download/v1.7.6/Kanasta.apk",
+      "downloadPageUrl": "/download",
+      "releaseNotes": "إضافة نظام فحص التحديثات داخل التطبيق، وتحسين روابط تنزيل التطبيق وفتح روابط الصداقة."
+    }
+  ]
+}

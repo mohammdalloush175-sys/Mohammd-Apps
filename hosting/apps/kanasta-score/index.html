@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100e16">
+  <meta name="description" content="تسجيل وحساب نتائج مباريات الكنستا، مع حفظ المباريات والسجل والإحصائيات.">
+  <title>تنزيل KanastaScore</title>
+  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/mohammdalloush175-sys/KanastaScore/main/app/src/main/ic_launcher-playstore.png">
+  <link rel="stylesheet" href="/apps/portal.css">
+</head>
+<body class="app-page">
+  <main class="app-shell">
+    <header class="app-header">
+      <img class="app-icon" src="https://raw.githubusercontent.com/mohammdalloush175-sys/KanastaScore/main/app/src/main/ic_launcher-playstore.png" alt="أيقونة KanastaScore" width="104" height="104">
+      <p class="platform" lang="en" dir="ltr">ANDROID</p>
+      <h1 lang="en" dir="ltr">KanastaScore</h1>
+      <p class="description">تسجيل وحساب نتائج مباريات الكنستا، مع حفظ المباريات والسجل والإحصائيات.</p>
+    </header>
+
+    <section class="release-panel" aria-label="معلومات الإصدار" aria-live="polite">
+      <div class="release-meta">
+        <p class="label">الإصدار الحالي</p>
+        <div id="version" class="version">جارٍ قراءة الإصدار…</div>
+        <p id="release-date" class="release-date"></p>
+      </div>
+      <div class="changelog">
+        <h2>آخر التغييرات</h2>
+        <p id="release-notes" class="release-notes"></p>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a id="download-latest" class="button primary" href="https://github.com/mohammdalloush175-sys/KanastaScore/releases/latest">تنزيل أحدث نسخة APK</a>
+      <a class="button secondary" href="/apps/">باقي التطبيقات</a>
+    </div>
+    <p id="message" class="message" role="status"></p>
+    <p class="hint">يتم تنزيل ملف APK الرسمي من GitHub. قد يطلب Android السماح بالتثبيت من المتصفح عند التثبيت لأول مرة.</p>
+    <a class="all-releases" href="https://github.com/mohammdalloush175-sys/KanastaScore/releases">جميع الإصدارات</a>
+    <noscript><p class="no-script">فعّل JavaScript لعرض معلومات الإصدار. يمكنك استخدام رابط التنزيل أعلاه.</p></noscript>
+  </main>
+  <script>
+    const latestApi = 'https://api.github.com/repos/mohammdalloush175-sys/KanastaScore/releases/latest';
+    const releasesUrl = 'https://github.com/mohammdalloush175-sys/KanastaScore/releases';
+    const versionEl = document.getElementById('version');
+    const dateEl = document.getElementById('release-date');
+    const notesEl = document.getElementById('release-notes');
+    const downloadEl = document.getElementById('download-latest');
+    const messageEl = document.getElementById('message');
+
+    fetch(latestApi, {headers:{'Accept':'application/vnd.github+json'}})
+      .then(response => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then(release => {
+        versionEl.textContent = release.tag_name || release.name || 'غير معروف';
+        if (release.published_at) {
+          dateEl.textContent = `تاريخ النشر: ${new Date(release.published_at).toLocaleDateString('ar')}`;
+        }
+        notesEl.textContent = release.body || '';
+        const apk = Array.isArray(release.assets)
+          ? release.assets.find(asset => String(asset.name || '').toLowerCase().endsWith('.apk'))
+          : null;
+        if (apk && apk.browser_download_url) {
+          downloadEl.href = apk.browser_download_url;
+        } else {
+          downloadEl.href = release.html_url || releasesUrl;
+          messageEl.textContent = 'لم يتم العثور على ملف APK مباشر لهذا الإصدار، سيتم فتح صفحة الإصدار.';
+        }
+      })
+      .catch(() => {
+        versionEl.textContent = 'تعذر قراءة الإصدار الآن';
+        downloadEl.href = releasesUrl;
+        messageEl.textContent = 'يمكنك فتح صفحة الإصدارات وتنزيل أحدث نسخة يدويًا.';
+      });
+  </script>
+</body>
+</html>

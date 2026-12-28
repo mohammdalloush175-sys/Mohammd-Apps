@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100e16">
+  <meta name="description" content="إدارة مصاريفك وحساباتك والمصاريف المشتركة بسهولة، في مكان واحد.">
+  <title>تنزيل Masarifi Pro</title>
+  <link rel="icon" type="image/webp" href="/apps/masarifi-pro/app-icon-v4.webp">
+  <link rel="stylesheet" href="/apps/portal.css">
+</head>
+<body class="app-page">
+  <main class="app-shell">
+    <header class="app-header">
+      <img class="app-icon" src="/apps/masarifi-pro/app-icon-v4.webp?v=4" alt="أيقونة Masarifi Pro" width="104" height="104">
+      <p class="platform" lang="en" dir="ltr">ANDROID</p>
+      <h1 lang="en" dir="ltr">Masarifi Pro</h1>
+      <p class="description">إدارة مصاريفك وحساباتك والمصاريف المشتركة بسهولة، في مكان واحد.</p>
+    </header>
+
+    <section class="release-panel" aria-label="معلومات الإصدار" aria-live="polite">
+      <div class="release-meta">
+        <p class="label">الإصدار الحالي</p>
+        <div id="version" class="version">جارٍ قراءة الإصدار…</div>
+        <p id="release-date" class="release-date"></p>
+      </div>
+      <div class="changelog">
+        <h2>آخر التغييرات</h2>
+        <p id="release-notes" class="release-notes"></p>
+      </div>
+    </section>
+
+    <div class="actions">
+      <a id="download-latest" class="button primary" href="https://github.com/mohammdalloush175-sys/MasarifiPro/releases/latest/download/MasarifiPro.apk">تنزيل أحدث نسخة APK</a>
+      <a class="button secondary" href="/apps/">باقي التطبيقات</a>
+    </div>
+    <p id="message" class="message" role="status"></p>
+    <p class="hint">يمكن تثبيت التحديث فوق النسخة الحالية دون حذف البيانات عند استخدام النسخة الرسمية الموقعة.</p>
+    <noscript><p class="no-script">فعّل JavaScript لعرض معلومات الإصدار. يمكنك استخدام رابط التنزيل أعلاه.</p></noscript>
+  </main>
+  <script>
+    const versionElement = document.getElementById('version');
+    const dateElement = document.getElementById('release-date');
+    const notesElement = document.getElementById('release-notes');
+    const downloadElement = document.getElementById('download-latest');
+    const messageElement = document.getElementById('message');
+
+    fetch('./update.json', { cache: 'no-store' })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.json();
+      })
+      .then((release) => {
+        versionElement.textContent = `${release.versionName} • build ${release.versionCode}`;
+        dateElement.textContent = release.publishedAt ? `تاريخ النشر: ${release.publishedAt}` : '';
+        notesElement.textContent = release.releaseNotes || '';
+        if (release.downloadUrl) downloadElement.href = release.downloadUrl;
+      })
+      .catch((error) => {
+        console.error(error);
+        versionElement.textContent = 'أحدث نسخة متوفرة';
+        messageElement.textContent = 'تعذر قراءة معلومات الإصدار، لكن زر التنزيل ما زال يعمل.';
+      });
+  </script>
+</body>
+</html>

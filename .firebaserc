@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "kanasta-7ecdf"
+  },
+  "targets": {
+    "kanasta-7ecdf": {
+      "hosting": {
+        "portfolio": [
+          "mohammd-apps"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
