@@ -34,6 +34,15 @@
             "value": "no-store, max-age=0"
           }
         ]
+      },
+      {
+        "source": "/apps/beedo-score/update.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store, max-age=0"
+          }
+        ]
       }
     ],
     "target": "portfolio",
