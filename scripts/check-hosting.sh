@@ -7,7 +7,8 @@ trap 'rm -rf "$tmp"' EXIT
 fetch() {
   curl -fsSL --retry 3 --max-time 30 --proto '=https' "$1" -o "$tmp/body"
 }
-for file in apps/index.html apps/*/index.html download.html index.html .well-known/assetlinks.json update.json apps/masarifi-pro/update.json releases.json; do
+for file in apps/index.html hosting/apps/*/index.html download.html index.html .well-known/assetlinks.json update.json apps/masarifi-pro/update.json releases.json; do
+  file=${file#hosting/}
   test -s "hosting/$file"
   if [[ $file == *.json ]]; then jq -e . "hosting/$file" >/dev/null; fi
   if [[ -n ${1:-} ]]; then
