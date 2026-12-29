@@ -45,6 +45,15 @@
         ]
       },
       {
+        "source": "/apps/life-rpg/update.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "no-store, max-age=0"
+          }
+        ]
+      },
+      {
         "source": "/apps/beedo-score/app/{index.html,flutter_bootstrap.js,sw.js,manifest.json}",
         "headers": [
           {

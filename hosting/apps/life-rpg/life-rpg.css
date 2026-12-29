@@ -1,0 +1,86 @@
+.life-rpg-page {
+  --turquoise: #60decb;
+  --blue: #71b9ed;
+  --gold: #ebc579;
+  --abyss: #071a28;
+  --surface-ocean: #102d40;
+  width: min(1160px, 100%);
+  margin-inline: auto;
+  padding: clamp(20px, 4vw, 48px) clamp(16px, 4vw, 40px);
+}
+.back-link, .releases-link { color: var(--turquoise); text-underline-offset: .3em; }
+.back-link { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; }
+.life-rpg-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+  margin-top: 14px;
+  padding: clamp(20px, 5vw, 58px);
+  border: 1px solid #60decb4d;
+  border-radius: clamp(22px, 4vw, 38px);
+  background: radial-gradient(ellipse at 12% 24%, #15455e, transparent 58%), linear-gradient(145deg, #102d40, #071a28 76%);
+  box-shadow: 0 24px 72px #0006;
+}
+.hero-content .app-icon { margin-bottom: 22px; box-shadow: 0 12px 28px #0006; border-radius: 22px; }
+.eyebrow { color: var(--turquoise); font-weight: 650; font-size: .9rem; }
+.life-rpg-hero h1 { font-size: clamp(2.45rem, 6.5vw, 4.9rem); line-height: 1.15; margin: .15em 0 .25em; }
+.life-rpg-hero h1 span { display: block; color: var(--gold); font-size: .36em; letter-spacing: .14em; margin-top: .35em; text-align: right; }
+.hero-lead { font-size: clamp(1.1rem, 2vw, 1.45rem); font-weight: 700; margin-bottom: .4em; }
+.download-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-block: 26px 12px; }
+.download-actions .button.primary {
+  background: var(--turquoise);
+  color: #071a28;
+  font-weight: 800;
+}
+.download-actions .button.primary:hover {
+  background: #87ebdc;
+}
+.secondary-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+  font-size: .9rem;
+  color: var(--muted);
+}
+.platform-note, figcaption, .app-footer { color: var(--muted); font-size: .875rem; }
+.release-summary {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #60decb33;
+  background: #071a2899;
+  color: #d6e9ee;
+  font-size: .875rem;
+  line-height: 1.6;
+}
+.hero-shot { width: min(100%, 260px); margin: 0 auto; text-align: center; }
+.hero-shot img {
+  height: auto;
+  border: 1px solid #60decb55;
+  border-radius: 18px;
+  background: #071a28;
+  box-shadow: 0 12px 28px #0005;
+}
+.hero-shot figcaption { margin-top: 12px; }
+.app-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-block: 18px; }
+.app-facts div { display: grid; padding: 16px 8px; text-align: center; border: 1px solid var(--border); background: var(--surface); border-radius: 16px; }
+.app-facts strong { color: var(--gold); font-size: clamp(.95rem, 2.2vw, 1.35rem); }
+.app-facts span { color: var(--muted); font-size: .875rem; }
+.feature-section { margin-block: clamp(38px, 7vw, 72px); }
+.feature-section h2 { font-size: clamp(1.55rem, 4vw, 2.4rem); }
+.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 20px 0 0; }
+.feature-grid li { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: clamp(16px, 3vw, 26px); }
+.feature-grid h3 { margin: 0 0 8px; color: var(--turquoise); }
+.feature-grid p { color: var(--muted); margin: 0; line-height: 1.6; }
+.app-footer { padding-block: 18px 0; border-top: 1px solid var(--border); }
+@media (max-width: 700px) {
+  .life-rpg-hero { grid-template-columns: 1fr; }
+  .feature-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 430px) {
+  .app-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .download-actions .button { width: 100%; }
+}
