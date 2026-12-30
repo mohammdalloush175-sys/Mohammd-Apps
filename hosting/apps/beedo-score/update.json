@@ -1,9 +1,9 @@
 {
-  "versionCode": 1,
-  "versionName": "1.0.0",
-  "publishedAt": "2026-12-28",
-  "downloadUrl": "https://github.com/mohammdalloush175-sys/BeedoScore/releases/download/v1.0.0/Beedo-Score.apk",
-  "iosDownloadUrl": "https://github.com/mohammdalloush175-sys/BeedoScore/releases/download/v1.0.0/Beedo-Score-iOS.ipa",
+  "versionCode": 2,
+  "versionName": "1.1.0",
+  "publishedAt": "2026-12-30",
+  "downloadUrl": "https://github.com/mohammdalloush175-sys/BeedoScore/releases/download/v1.1.0/Beedo-Score.apk",
+  "iosDownloadUrl": "https://github.com/mohammdalloush175-sys/BeedoScore/releases/download/v1.1.0/Beedo-Score-iOS.ipa",
   "downloadPageUrl": "/apps/beedo-score/",
-  "releaseNotes": "الإصدار الأول الرسمي لتطبيق Beedo Score للأندرويد والآيفون: واجهة عربية كاملة بوضع ليلي ونهاري، دبل ×2 وقاعدة النقطة الأخيرة، انسحاب، سجل جولات وتراجع فوري، مشاركة التطبيق، وفحص التحديثات."
+  "releaseNotes": "إصدار 1.1.0: إضافة تتبع دور الفت تلقائياً حسب ترتيب الجلوس مع إمكانية تغييره بأي وقت، وإضافة زر «معتم» مع خصم نقطة تلقائي (-1 لفائز الجولة) عند انسحاب المعتم أو فائز الدق السابق."
 }
