@@ -1,8 +1,8 @@
 {
-  "versionCode": 2,
-  "versionName": "1.1.0",
+  "versionCode": 3,
+  "versionName": "1.1.1",
   "publishedAt": "2026-12-31",
-  "downloadUrl": "https://github.com/mohammdalloush175-sys/life-rpg-releases/releases/download/v1.1.0/LIFE-RPG.apk",
+  "downloadUrl": "https://github.com/mohammdalloush175-sys/life-rpg-releases/releases/download/v1.1.1/LIFE-RPG.apk",
   "downloadPageUrl": "/apps/life-rpg/",
-  "releaseNotes": "إعادة تصميم كاملة لـ 8 شاشات بهوية المحيط الليلي الفاخرة، مشاهد 3D واقعية للقارب والبحر حسب وقت اليوم، دعم العملات المتعددة وسعر صرف الليرة اليوم مع الرصيد بالدولار، تحويل الصوت لكتابة أونلاين مع بديل أوفلاين مدمج، ومساعد ذكي بصلاحيات كاملة وتصنيف ذكي للمخزون."
+  "releaseNotes": "ترقية مشهد البحر والقارب بمحرك شادر Vulkan ثنائي (Ray Marching وأمواج Seascape وغطس حقيقي وطوق رغوة وانعكاس متموّج وPBR+IBL وأشعة شمس وجسيمات GPU)، قوارب المراحل الخمس بزاوية بحرية منخفضة متناسقة مع الأفق، إظهار أسماء كل الأيقونات بالأسفل، وأيقونة مستقلة للمهارات."
 }
