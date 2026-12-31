@@ -45,6 +45,26 @@
   font-size: .9rem;
   color: var(--muted);
 }
+.install-note {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid #60decb33;
+  background: #071a2880;
+  color: #cfe4ea;
+  font-size: .85rem;
+  line-height: 1.65;
+}
+.install-note summary {
+  cursor: pointer;
+  color: var(--gold);
+  font-weight: 700;
+  list-style-position: inside;
+}
+.install-note p {
+  margin: 8px 0 0;
+  color: var(--muted);
+}
 .platform-note, figcaption, .app-footer { color: var(--muted); font-size: .875rem; }
 .release-summary {
   margin-top: 10px;
@@ -56,8 +76,8 @@
   font-size: .875rem;
   line-height: 1.6;
 }
-.hero-shot { width: min(100%, 260px); margin: 0 auto; text-align: center; }
-.hero-shot img {
+.hero-shot { width: min(100%, 250px); margin: 0 auto; text-align: center; }
+.hero-shot img, .app-gallery img {
   height: auto;
   border: 1px solid #60decb55;
   border-radius: 18px;
@@ -71,14 +91,15 @@
 .app-facts span { color: var(--muted); font-size: .875rem; }
 .feature-section { margin-block: clamp(38px, 7vw, 72px); }
 .feature-section h2 { font-size: clamp(1.55rem, 4vw, 2.4rem); }
-.feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 20px 0 0; }
-.feature-grid li { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: clamp(16px, 3vw, 26px); }
-.feature-grid h3 { margin: 0 0 8px; color: var(--turquoise); }
-.feature-grid p { color: var(--muted); margin: 0; line-height: 1.6; }
+.app-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; list-style: none; padding: 0; margin: 20px 0 0; }
+.app-gallery li { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; padding: clamp(12px, 3vw, 24px); }
+.app-gallery img { width: min(100%, 222px); margin-inline: auto; display: block; }
+.app-gallery h3 { margin: 18px 0 6px; color: var(--turquoise); }
+.app-gallery p { color: var(--muted); margin: 0; line-height: 1.6; }
 .app-footer { padding-block: 18px 0; border-top: 1px solid var(--border); }
 @media (max-width: 700px) {
   .life-rpg-hero { grid-template-columns: 1fr; }
-  .feature-grid { grid-template-columns: 1fr; }
+  .app-gallery { grid-template-columns: 1fr; }
 }
 @media (max-width: 430px) {
   .app-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
